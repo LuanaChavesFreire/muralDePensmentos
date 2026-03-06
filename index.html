@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRUD de Pensamentos</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="conteudoCabecalho">
+        <div class="logo">
+          <img src="assets/imagens/logo.png" alt="">
+          <h1>Trechos de músicas,<br> citações de livros e
+            <br> <strong>suas melhores ideias
+            <br> num só lugar!</strong>
+          </h1>
+        </div>
+        <div class="imagemCabecalho">
+          <img 
+            src="assets/imagens/computadorCabecalho.png" 
+            alt="">
+        </div>
+      </div>
+    </header>
+    <main class="backgroundOverlay">
+      <div class="overlay"></div>
+      <div class="overlay overlayColor"></div>
+      <h2>Adicione um pensamento novo:</h2>
+      <section id="formContainer">
+        <form id="pensamentoForm">
+          <input type="hidden" id="pensamentoId" />
+          <label for="pensamentoConteudo">Pensamento</label>
+          <textarea 
+            id="pensamentoConteudo" 
+            placeholder="Digite seu pensamento" 
+            required>
+          </textarea>
+          <label 
+            for="pensamentoAautoria">
+              Autoria ou Fonte
+            </label>
+          <input 
+            type="text" 
+            id="pensamentoAutoria" 
+            placeholder="Insira a autoria ou fonte" 
+            required />
+          <div class="formBotoes">
+            <button 
+              type="submit" 
+              id="botaoSalvar">
+              Adicionar
+            </button>
+            <button 
+              type="button" 
+              id="botaoCancelar">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </section>
+      <span></span>
+      <section id="listaPensamentosContainer">
+        <h3>Meu Mural</h3>
+        <ul id="listaPensamentos"></ul>
+      </section>
+    </main>
+    <footer>
+      <p>&copy; 
+        2024 Desenvolvido por Alura. 
+        Projeto fictício sem fins comerciais.</p>
+    </footer>
+  </body>
+</html>
