@@ -1,10 +1,20 @@
 import { api } from "./api.js";
 
 export const ui = {
+    async preencherFormulario(pId) {
+        const pensamento = await api.buscarPensamentoId(pId)
+        document.getElementById('pensamentoId').value = pensamento.id
+        document.getElementById('pensamentoConteudo').value = pensamento.conteudo
+        document.getElementById('pensamentoAutoria').value = pensamento.autoria
+
+    },
+
     async renderPensamentos() {
         const listaPensamentos = document.getElementById("listaPensamentos");
         try {
-            const pensamentos = await api.getPensamentos();
+            // Limpar lista anterior
+            listaPensamentos.innerHTML = "";
+            const pensamentos = await api.mostrarPensamentos();
             pensamentos.forEach(p => ui.adicionarPensamento(p));
         } catch { }
     },
@@ -27,9 +37,32 @@ export const ui = {
         pensamentoAutoria.textContent = p.autoria;
         pensamentoAutoria.classList.add('pensamentoAutoria')
 
+        const btnEditar = document.createElement('button')
+        btnEditar.classList.add('botaoEditar')
+        btnEditar.onclick = () => ui.preencherFormulario(p.id)
+
+        const iconEditar = document.createElement('img')
+        iconEditar.setAttribute('src', 'assets/imagens/iconeEditar.png')
+        btnEditar.appendChild(iconEditar)
+
+
+        const btnDelete = document.createElement('button')
+        btnDelete.classList.add('botaoExcluir')
+        btnDelete.onclick = async () => await api.deletarPensamento(p);
+
+        const iconDelete = document.createElement('img');
+        iconDelete.setAttribute('src', 'assets/imagens/iconeExcluir.png')
+        btnDelete.appendChild(iconDelete)
+
+        const icones = document.createElement('div')
+        icones.classList.add('icones')
+        icones.appendChild(btnEditar)
+        icones.appendChild(btnDelete)
+
         li.appendChild(iconeApas);
         li.appendChild(pensamentoConteudo);
         li.appendChild(pensamentoAutoria);
+        li.appendChild(icones)
         listaPensamentos.appendChild(li);
     }
 };
