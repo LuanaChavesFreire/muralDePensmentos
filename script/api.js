@@ -1,7 +1,8 @@
+const urlBase = 'http://localhost:3000';
 export const api = {
     async mostrarPensamentos() {
         try {
-            const res = await fetch("http://localhost:3000/pensamentos");
+            const res = await fetch(`${urlBase}/pensamentos`);
             return res.json();
         } catch (error) {
             console.error(error);
@@ -10,7 +11,7 @@ export const api = {
 
     async addPensamento(p) {
         try {
-            const res = await fetch("http://localhost:3000/pensamentos", {
+            const res = await fetch(`${urlBase}/pensamentos`, {
                 method: "POST",
                 headers: {
                     "content-type": "application/json",
@@ -25,7 +26,7 @@ export const api = {
 
     async buscarPensamentoId(pId) {
         try {
-            const res = await fetch(`http://localhost:3000/pensamentos/${pId}`);
+            const res = await fetch(`${urlBase}/pensamentos/${pId}`);
             return res.json();
         } catch (error) {
             console.error(error);
@@ -34,7 +35,7 @@ export const api = {
 
     async editarPensamento(p) {
         try {
-            const res = await fetch(`http://localhost:3000/pensamentos/${p.id}`, {
+            const res = await fetch(`${urlBase}/pensamentos/${p.id}`, {
                 method: 'put',
                 headers: {
                     'content-type': 'application/json'
@@ -51,7 +52,7 @@ export const api = {
 
     async deletarPensamento(p) {
         try {
-            const res = await fetch(`http://localhost:3000/pensamentos/${p.id}`, {
+            const res = await fetch(`${urlBase}/pensamentos/${p.id}`, {
                 method: 'delete'
             })
         }

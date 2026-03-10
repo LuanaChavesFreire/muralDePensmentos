@@ -11,12 +11,23 @@ export const ui = {
 
     async renderPensamentos() {
         const listaPensamentos = document.getElementById("listaPensamentos");
+        const msgVazia = document.getElementById('mensagemVazia')
+        listaPensamentos.innerHTML = "";
+
         try {
-            // Limpar lista anterior
-            listaPensamentos.innerHTML = "";
             const pensamentos = await api.mostrarPensamentos();
-            pensamentos.forEach(p => ui.adicionarPensamento(p));
-        } catch { }
+            
+            if (pensamentos.length === 0) {
+                msgVazia.style.display = 'block'
+            }
+            else {
+                // Limpar lista anterior
+                msgVazia.style.display = 'none'
+                pensamentos.forEach(p => ui.adicionarPensamento(p));
+            }
+        } catch (error) {
+            console.error(error)
+        }
     },
 
     adicionarPensamento(p) {
