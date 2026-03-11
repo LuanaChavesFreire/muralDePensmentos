@@ -2,8 +2,8 @@ const urlBase = 'http://localhost:3000';
 export const api = {
     async mostrarPensamentos() {
         try {
-            const res = await fetch(`${urlBase}/pensamentos`);
-            return res.json();
+            const res = await axios.get(`${urlBase}/pensamentos`);
+            return await res.data
         } catch (error) {
             console.error(error);
         }
@@ -11,14 +11,8 @@ export const api = {
 
     async addPensamento(p) {
         try {
-            const res = await fetch(`${urlBase}/pensamentos`, {
-                method: "POST",
-                headers: {
-                    "content-type": "application/json",
-                },
-                body: JSON.stringify(p),
-            });
-            return res.json();
+            const res = await axios.post(`${urlBase}/pensamentos`, p);
+            return await res.data
         } catch (error) {
             console.error(error);
         }
@@ -26,8 +20,8 @@ export const api = {
 
     async buscarPensamentoId(pId) {
         try {
-            const res = await fetch(`${urlBase}/pensamentos/${pId}`);
-            return res.json();
+            const res = await axios.get(`${urlBase}/pensamentos/${pId}`);
+            return await res.data
         } catch (error) {
             console.error(error);
         }
@@ -35,14 +29,8 @@ export const api = {
 
     async editarPensamento(p) {
         try {
-            const res = await fetch(`${urlBase}/pensamentos/${p.id}`, {
-                method: 'put',
-                headers: {
-                    'content-type': 'application/json'
-                },
-                body: JSON.stringify(p)
-            })
-            return res.json();
+            const res = await axios.put(`${urlBase}/pensamentos/${p.id}`, p)
+            return await res.data
         }
 
         catch (error) {
@@ -52,9 +40,7 @@ export const api = {
 
     async deletarPensamento(p) {
         try {
-            const res = await fetch(`${urlBase}/pensamentos/${p.id}`, {
-                method: 'delete'
-            })
+            const res = await axios.delete(`${urlBase}/pensamentos/${p.id}`)
         }
         catch (error){
             console.error(error)
